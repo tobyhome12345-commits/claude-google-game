@@ -93,8 +93,10 @@ function step(dt){
  // Slightly forgiving hitbox
  for(const o of obs)if(o.x+4<X+BW-13&&o.x+o.w-4>X+9&&y+2<o.b+o.h-3&&y+h-3>o.b+2){die();break}
 }
+// Snap to real screen pixels so sprites have no seams
+const q=n=>{const k=cv.width/vw;return Math.round(n*k)/k};
 function art(rows,x,y,px,py,c,c2){
- rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.'){g.fillStyle=r[i]==='+'?c2:c;g.fillRect(x+i*px,y+j*py,px+.25,py+.25)}});
+ rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.'){g.fillStyle=r[i]==='+'?c2:c;const l=q(x+i*px),u=q(y+j*py);g.fillRect(l,u,q(x+(i+1)*px)-l,q(y+(j+1)*py)-u)}});
 }
 function draw(){
  const day=Math.floor(score/500)%2===1;document.body.classList.toggle('day',day);
